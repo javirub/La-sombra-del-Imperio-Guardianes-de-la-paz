@@ -1,5 +1,15 @@
+# Build artifacts
 /build/
 /dist/
-*.pyc
-/src/dist/
 /src/build/
+/src/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/

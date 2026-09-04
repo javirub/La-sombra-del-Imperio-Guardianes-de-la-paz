@@ -1,4 +1,66 @@
-# Game Design Document (GDD) - Guardianes de la paz
+# La sombra del Imperio: Guardianes de la paz
+
+Shoot'em up por niveles hecho con **Pygame**: cada nivel introduce una mecánica
+nueva (space invaders clásico, powerups, movimiento rotacional, combate final).
+Proyecto de la asignatura de Programación de Videojuegos (2024).
+
+> Prototipo académico. Los assets gráficos y sonoros son material de
+> referencia usado con fines educativos, sin ánimo de lucro.
+
+## Requisitos
+
+- Python 3.10 o superior
+- [FFmpeg](https://ffmpeg.org/) en el `PATH` (MoviePy lo usa para las cinemáticas)
+- Monitor de 1920x1080 o superior (el juego arranca en pantalla completa)
+
+## Instalación y ejecución
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r src/requirements.txt
+
+cd src
+python main.py
+```
+
+## Controles
+
+| Acción | Teclas |
+| --- | --- |
+| Movimiento | `WASD` y flechas direccionales |
+| Disparo | `Espacio` |
+| Navegar menús | Flechas arriba/abajo + `Enter` |
+
+Desde el menú se puede introducir un código para saltar directamente a un
+nivel; los códigos están definidos en `src/settings.py` (`CODES`).
+
+## Estructura
+
+```
+src/
+├── main.py            # Bucle principal y router de escenas
+├── settings.py        # Rutas de assets, resolución, códigos de nivel
+├── scenes/            # Una carpeta por nivel + menús, intros y finales
+├── game_objects/      # Naves, proyectiles, powerups e IA de enemigos
+└── utils/             # Sprites, colisiones y marcador
+```
+
+## Distribución
+
+El repositorio incluye `src/main.spec` (PyInstaller) y
+`Installer script.iss` (Inno Setup) para generar un ejecutable e instalador
+de Windows:
+
+```bash
+pyinstaller src/main.spec
+```
+
+Ver también el [Post Mortem](./Post%20Mortem.md) del proyecto.
+
+---
+
+## Game Design Document (GDD)
 
 ## 1. Título del Documento
 - **Nombre del Juego**: La sombra del Imperio: Guardianes de la paz

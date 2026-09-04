@@ -87,8 +87,7 @@ def main():
     pygame.mouse.set_visible(False)
 
     # Set up the current scene
-    # current_scene = MenuScene(screen)
-    current_scene = Credits(screen)
+    current_scene = MenuScene(screen)
     # Set up the window title, icon and background
     pygame.display.set_caption('La sombra del Imperio: Guardianes de la paz')
     icon = pygame.image.load(ICON_PATH)

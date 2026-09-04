@@ -1,11 +1,37 @@
 import time
 
 import pygame
-from moviepy.editor import VideoFileClip
+try:  # moviepy >= 2.0 dropped the moviepy.editor namespace
+    from moviepy import VideoFileClip
+except ImportError:  # pragma: no cover - moviepy 1.x fallback
+    from moviepy.editor import VideoFileClip
 
 from game_objects.level_1.projectiles import DeathStarProjectile
 from settings import *
 from ..spaceship import Spaceship
+
+
+def play_clip(video_path):
+    """Play a cutscene, ignoring any playback failure.
+
+    ``preview`` needs a working backend (pygame on moviepy 1.x, ffplay on 2.x).
+    A missing codec or headless environment must not take the whole game down,
+    so any error here is swallowed and the game simply skips the cutscene.
+    """
+    try:
+        clip = VideoFileClip(video_path)
+    except Exception as exc:  # pylint: disable=broad-except
+        print(f"Could not load cutscene {video_path}: {exc}")
+        return
+    try:
+        try:
+            clip.preview(fullscreen=True)
+        except TypeError:  # moviepy 2.x preview() has no fullscreen argument
+            clip.preview()
+    except Exception as exc:  # pylint: disable=broad-except
+        print(f"Could not play cutscene {video_path}: {exc}")
+    finally:
+        clip.close()
 
 
 class DeathStar(Spaceship):
@@ -47,9 +73,7 @@ class DeathStar(Spaceship):
             self.last_second = current_time
 
     def play_video(self):
-        clip = VideoFileClip(DEATHSTAR_SHOOT_VIDEO)
-        clip.preview(fullscreen=True)
-        clip.close()
+        play_clip(DEATHSTAR_SHOOT_VIDEO)
 
 
 class DeathstarSpaceship(Spaceship):
@@ -78,9 +102,7 @@ class FinalDeathstar(DeathStar):
         super().__init__(position, 0)
 
     def play_video(self):
-        clip = VideoFileClip(DEATHSTAR_HIT_EARTH_VIDEO)
-        clip.preview(fullscreen=True)
-        clip.close()
+        play_clip(DEATHSTAR_HIT_EARTH_VIDEO)
 
     def update(self):
         current_time = time.time()
